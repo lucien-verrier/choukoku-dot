@@ -13,3 +13,9 @@ export function parseProject(raw:string):Project {
  }return p;
 }
 export function paint(g:Glyph,x:number,y:number,value:string):Glyph {const bitmap=[...g.bitmap]; bitmap[y]=bitmap[y].slice(0,x)+value+bitmap[y].slice(x+1);return {...g,bitmap,status:'draft'}}
+
+export const range=(a:number,b:number)=>Array.from({length:b-a+1},(_,i)=>String.fromCodePoint(a+i));
+export const sets:Record<string,string[]>={'ASCII':ascii,'Latin-1':range(160,255),'Latin Extended':range(256,383),'Typography':range(0x2000,0x206f).filter(c=>!/\p{C}/u.test(c)),'Currency':range(0x20a0,0x20bf),'Math':range(0x2200,0x22ff),'Arrows':range(0x2190,0x21ff),'Box drawing':range(0x2500,0x257f),'Blocks':range(0x2580,0x259f),'Symbols':range(0x25a0,0x26ff),'Greek':range(0x370,0x3ff),'Cyrillic':range(0x400,0x4ff),'Kana':range(0x3041,0x30ff)};
+export function resize(p:Project,width:number,height:number):Project {
+ return {...p,width,height,baseline:Math.min(p.baseline,height),capHeight:Math.min(p.capHeight,height),glyphs:Object.fromEntries(Object.entries(p.glyphs).map(([ch,g])=>[ch,{...g,bitmap:Array.from({length:height},(_,y)=>(g.bitmap[y]??'').slice(0,width).padEnd(width,'0'))}]))};
+}
