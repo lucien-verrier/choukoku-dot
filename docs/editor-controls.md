@@ -8,3 +8,6 @@
 - Grid resize anchors at top-left, pads with zeroes or clips; clipping ink requires confirmation. Baseline and cap row are measured from top. Undo restores prior grid and glyph data.
 - Palette choices and custom colors persist locally. Preview polarity is independent of editor theme; typewriter reveals Unicode code points.
 - UI currently uses monospace fallback; a bundled licensed pixel font is a follow-up.
+
+- Right mouse button on the drawing grid temporarily erases; it does not change the selected tool. One right-drag is one undo operation. Context menu suppressed on the grid only.
+- Toolbar icons retain accessible labels, hover tooltips and history counts. Motion respects reduced-motion preferences.
