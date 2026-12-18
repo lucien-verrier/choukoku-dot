@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {compileFont,defaultExportOptions,tracePixels} from '../src/fontExport.ts';
+import {compileFont,defaultExportOptions,tracePixels} from '../src/ttfCompiler.ts';
 import {writeFileSync,mkdirSync} from 'node:fs';
 const g=(bitmap,advance=5,offsetX=0,outline)=>({bitmap,advance,offsetX,outline,status:'finished'});
 const fixture={version:1,name:'Pixel Test',designer:'Juu',width:5,height:5,baseline:4,capHeight:0,glyphs:{

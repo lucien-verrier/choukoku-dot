@@ -6,7 +6,7 @@ import './style.css';
 import {Library,writeProject,type Folder,type Entry} from './Library';
 import {BitmapImport} from './BitmapImport';
 import {ToolButton} from './ToolButton';
-import {FontExport} from './FontExport';
+import {FontExport} from './FontExportPanel';
 import {normalizeSpacing,spacingStats,inkBounds,type Alignment} from './spacing';
 
 const LIMIT=32;

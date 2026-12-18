@@ -1,6 +1,6 @@
 import {useEffect,useRef,useState} from 'react';
 import type {Project} from './model';
-import {compileFont,defaultExportOptions,type ExportOptions,type FontStyle} from './fontExport';
+import {compileFont,defaultExportOptions,type ExportOptions,type FontStyle} from './ttfCompiler';
 
 export function FontExport({project,sample,onClose}:{project:Project;sample:string;onClose:()=>void}){
  const [options,setOptions]=useState(()=>defaultExportOptions(project));
